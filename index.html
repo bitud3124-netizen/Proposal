@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mallika ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    font-size:38px;
+    color:white;
+    margin-bottom:20px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:white;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+.buttons{
+    margin-top:30px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:10px;
+    font-weight:bold;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yesBtn:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+}
+
+.final{
+    display:none;
+}
+
+.final h1{
+    font-size:45px;
+}
+
+/* Floating hearts */
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+<h1 id="question">
+Mallika ❤️<br>
+Will You Be Mine?
+</h1>
+
+<img id="gif"
+src="https://media.tenor.com/0AVbKGY_MxMAAAAC/love-cute.gif">
+
+<div class="buttons">
+
+<button id="yesBtn" onclick="playMusic(); accepted();">
+YES ❤️
+</button>
+
+<button id="noBtn" onmouseover="moveButton()">
+NO 💔
+</button>
+
+</div>
+</div>
+
+<div class="final" id="finalPage">
+
+<h1>
+YAYYYYY ❤️🥹
+</h1>
+
+<img src="https://media.tenor.com/sSbrKQjHyXAAAAAC/happy-dog.gif">
+
+<h2>
+You just made me the happiest person, Mallika 💖
+</h2>
+
+</div>
+
+<script>
+
+/* MUSIC */
+
+let music = new Audio(
+"https://files.catbox.moe/8h7s7l.mp3"
+);
+
+music.loop = true;
+
+function playMusic(){
+    music.play();
+}
+
+/* NO BUTTON MOVING */
+
+function moveButton(){
+
+    let noBtn = document.getElementById("noBtn");
+
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* YES CLICK */
+
+function accepted(){
+
+    document.getElementById("main").style.display = "none";
+
+    document.getElementById("finalPage").style.display = "block";
+}
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+    Math.random() * 20 + 15 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
